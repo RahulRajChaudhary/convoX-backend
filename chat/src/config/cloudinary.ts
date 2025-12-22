@@ -3,12 +3,10 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-const config = {
-  cloud_name: process.env.Cloud_Name as string,
-  api_key: process.env.Api_Key ?? '',
-  api_secret: process.env.Api_Secret ?? '',
-};
-
-cloudinary.config(config);
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME!,
+  api_key: process.env.CLOUDINARY_API_KEY!,
+  api_secret: process.env.CLOUDINARY_API_SECRET!,
+});
 
 export default cloudinary;
